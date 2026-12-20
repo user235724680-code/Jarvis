@@ -1,0 +1,6 @@
+{
+  "name": "Lumen TV",
+  "description": "Apple-inspired Android TV voice and visual assistant overlay with single-frame screen capture, live speech-to-text, multimodal Gemini answers, and spoken voice output.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

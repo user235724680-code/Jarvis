@@ -1,0 +1,416 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --canvas: #06060a;
+  --surface: #11131a;
+  --glass-bg: rgba(16, 18, 26, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.24);
+  --text-primary: #f5f5f7;
+  --text-secondary: rgba(245, 245, 247, 0.66);
+  --text-muted: rgba(245, 245, 247, 0.44);
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tv-glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 31, 44, 0.68) 0%,
+    rgba(13, 15, 22, 0.72) 100%
+  );
+  backdrop-filter: blur(42px) saturate(185%);
+  -webkit-backdrop-filter: blur(42px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 24px 64px rgba(0, 0, 0, 0.62),
+    0 0 120px rgba(96, 165, 250, 0.1);
+}
+
+.tv-glass-control {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.tv-glass-control:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.tv-focus-ring:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.92);
+  outline-offset: 3px;
+  box-shadow: 0 0 28px rgba(125, 211, 252, 0.35);
+}
+
+@keyframes orb-halo-breathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.82;
+  }
+}
+
+@keyframes text-fade-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes overlay-panel-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes overlay-edge-glow {
+  0%,
+  100% {
+    opacity: 0.52;
+  }
+  50% {
+    opacity: 0.88;
+  }
+}
+
+@keyframes hud-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hud-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes mask-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes eye-pulse {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes visor-scan {
+  0% {
+    transform: translateX(-16px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(108px);
+    opacity: 0;
+  }
+}
+
+@keyframes mask-scan {
+  0% {
+    transform: translateX(-80%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(260%);
+    opacity: 0;
+  }
+}
+
+@keyframes mask-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotateX(2.5deg) rotateY(-1.5deg);
+  }
+}
+
+@keyframes mask-float-active {
+  0%,
+  100% {
+    transform: translateY(-1px) rotateX(1deg) rotateY(-2deg);
+  }
+  33% {
+    transform: translateY(-5px) rotateX(3deg) rotateY(2deg);
+  }
+  66% {
+    transform: translateY(-2px) rotateX(-1.5deg) rotateY(1deg);
+  }
+}
+
+@keyframes capture-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  25% {
+    opacity: 0.95;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes metal-sheen {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+}
+
+@keyframes mask-poise {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes speaking-light {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes speaking-glow-halo {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes speaking-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.animate-orb-halo {
+  animation: orb-halo-breathe 3.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-text-arrive {
+  animation: text-fade-rise 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-panel-enter {
+  animation: overlay-panel-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-edge-glow {
+  animation: overlay-edge-glow 3.8s ease-in-out infinite;
+}
+
+.animate-hud-spin {
+  animation: hud-spin 18s linear infinite;
+}
+
+.animate-hud-spin-fast {
+  animation: hud-spin 5.5s linear infinite;
+}
+
+.animate-hud-spin-reverse {
+  animation: hud-spin-reverse 24s linear infinite;
+}
+
+.animate-mask-ripple {
+  animation: mask-ripple 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-mask-ripple-delay {
+  animation: mask-ripple 2.1s cubic-bezier(0.16, 1, 0.3, 1) 1.05s infinite;
+}
+
+.animate-eye-pulse {
+  animation: eye-pulse 1.6s ease-in-out infinite;
+}
+
+.animate-visor-scan {
+  animation: visor-scan 1.45s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-mask-scan {
+  animation: mask-scan 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-mask-float {
+  animation: mask-float 5.2s ease-in-out infinite;
+}
+
+.animate-mask-float-active {
+  animation: mask-float-active 4.2s ease-in-out infinite;
+}
+
+.animate-mask-poise {
+  animation: mask-poise 5s ease-in-out infinite;
+}
+
+.animate-speaking-light {
+  animation: speaking-light 1.15s ease-in-out infinite;
+}
+
+.animate-speaking-light-delay {
+  animation: speaking-light 1.35s ease-in-out 0.2s infinite;
+}
+
+.animate-speaking-glow-halo {
+  animation: speaking-glow-halo 1.4s ease-in-out infinite;
+}
+
+.animate-speaking-glow-pulse {
+  animation: speaking-glow-pulse 1.2s ease-in-out infinite;
+}
+
+.animate-capture-flash {
+  animation: capture-flash 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-metal-sheen {
+  animation: metal-sheen 4.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-halo,
+  .animate-text-arrive,
+  .animate-panel-enter,
+  .animate-edge-glow,
+  .animate-hud-spin,
+  .animate-hud-spin-fast,
+  .animate-hud-spin-reverse,
+  .animate-mask-ripple,
+  .animate-mask-ripple-delay,
+  .animate-eye-pulse,
+  .animate-visor-scan,
+  .animate-mask-scan,
+  .animate-mask-float,
+  .animate-mask-float-active,
+  .animate-mask-poise,
+  .animate-speaking-light,
+  .animate-speaking-light-delay,
+  .animate-speaking-glow-halo,
+  .animate-speaking-glow-pulse,
+  .animate-capture-flash,
+  .animate-metal-sheen {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars for Android TV code viewer */
+.code-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.code-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+.code-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
